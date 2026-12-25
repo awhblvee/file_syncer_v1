@@ -37,7 +37,15 @@ def create_repo(name):
 
 def run_git(args, cwd=None):
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
-    result = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True, env=env)
+    flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    result = subprocess.run(
+        ["git", *args],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        env=env,
+        creationflags=flags,
+    )
     if result.returncode != 0:
         raise GitError(f"git: {result.stderr.strip()}")
     return result.stdout.strip()
