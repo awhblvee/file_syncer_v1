@@ -81,10 +81,10 @@ class SyncFolder:
 
      def clone(self):
           if os.path.exists(self.path):
-               raise GitError(f"{self.path} already exists!")
+             raise GitError(f"{self.path} already exists!")
           parent = os.path.dirname(self.path)
           os.makedirs(parent, exist_ok=True)
-          run_git(["clone", self.url], parent)
+          run_git(["clone", self.url, os.path.basename(self.path)], parent)
 
      def tick(self):
           info = run_git(["fetch", "origin"], self.path)
